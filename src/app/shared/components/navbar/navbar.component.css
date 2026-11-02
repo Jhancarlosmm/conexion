@@ -1,0 +1,5 @@
+:host { display: block; }
+.navbar { background:#fff; border-bottom:1px solid #eee; padding:0.5rem 1rem; }
+.navbar .container{ display:flex; justify-content:space-between; align-items:center; }
+.brand{ font-weight:700; text-decoration:none; color:#333 }
+.cart-link{ text-decoration:none; color:#333 }

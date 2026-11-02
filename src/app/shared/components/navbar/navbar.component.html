@@ -1,0 +1,8 @@
+<nav class="navbar">
+	<div class="container">
+		<a class="brand" routerLink="/">Conexión</a>
+		<div class="actions">
+			<a routerLink="/cart" class="cart-link">Carrito (<span *ngIf="cartCount$ | async as count">{{ count }}</span>)</a>
+		</div>
+	</div>
+</nav>

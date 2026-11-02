@@ -4,6 +4,13 @@ import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 import bootstrap from './src/main.server';
+import {
+  createRecord,
+  deleteRecord,
+  getAllRecords,
+  getRecordById,
+  updateRecord,
+} from './src/data/db';
 
 // The Express app is exported so that it can be used by serverless Functions.
 export function app(): express.Express {
@@ -16,9 +23,50 @@ export function app(): express.Express {
 
   server.set('view engine', 'html');
   server.set('views', browserDistFolder);
+  server.use(express.json());
 
-  // Example Express Rest API endpoints
-  // server.get('/api/**', (req, res) => { });
+  server.get('/api/conexion', async (_req, res) => {
+    res.json(await getAllRecords());
+  });
+
+  server.get('/api/conexion/:id', async (req, res) => {
+    const record = await getRecordById(Number(req.params['id']));
+
+    if (!record) {
+      res.status(404).json({ message: 'Registro no encontrado' });
+      return;
+    }
+
+    res.json(record);
+  });
+
+  server.post('/api/conexion', async (req, res) => {
+    const newRecord = await createRecord(req.body);
+    res.status(201).json(newRecord);
+  });
+
+  server.put('/api/conexion/:id', async (req, res) => {
+    const updatedRecord = await updateRecord(Number(req.params['id']), req.body);
+
+    if (!updatedRecord) {
+      res.status(404).json({ message: 'Registro no encontrado' });
+      return;
+    }
+
+    res.json(updatedRecord);
+  });
+
+  server.delete('/api/conexion/:id', async (req, res) => {
+    const deleted = await deleteRecord(Number(req.params['id']));
+
+    if (!deleted) {
+      res.status(404).json({ message: 'Registro no encontrado' });
+      return;
+    }
+
+    res.status(204).send();
+  });
+
   // Serve static files from /browser
   server.get('*.*', express.static(browserDistFolder, {
     maxAge: '1y'

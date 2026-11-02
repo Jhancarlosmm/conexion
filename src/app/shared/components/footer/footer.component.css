@@ -1,0 +1,45 @@
+.app-footer {
+  margin-top: 2rem;
+  background: linear-gradient(135deg, #111827 0%, #1d4ed8 100%);
+  color: #f9fafb;
+  padding: 2rem 1rem;
+}
+
+.footer-content {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.footer-content h3,
+.footer-content h4 {
+  margin: 0 0 0.6rem;
+}
+
+.footer-content p,
+.footer-links li {
+  margin: 0;
+  color: #dbeafe;
+  line-height: 1.6;
+}
+
+.footer-links {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .footer-content {
+    flex-direction: column;
+  }
+}
