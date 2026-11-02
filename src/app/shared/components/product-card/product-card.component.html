@@ -1,14 +1,18 @@
 <article class="product-card">
   <div class="image-frame">
     <img [src]="product.imagenUrl" [alt]="product.nombre" />
+    <div class="overlay-actions">
+      <button type="button" class="btn-add" (click)="addToCart()">Añadir a la bolsa</button>
+    </div>
   </div>
+
   <div class="product-body">
     <span class="category-badge">{{ product.categoria }}</span>
     <h3>{{ product.nombre }}</h3>
     <p class="description">{{ product.descripcion }}</p>
     <div class="info-row">
       <span class="price">{{ product.precio | currency:'COP' }}</span>
-      <button class="btn-add" type="button">Agregar</button>
+      <span class="stock-copy">{{ product.stock ?? 0 }} en stock</span>
     </div>
   </div>
 </article>

@@ -1,34 +1,128 @@
 <section class="catalog-page">
-  <header class="page-header">
-    <div>
-      <span class="eyebrow">Tienda de moda</span>
-      <h1>Explora las últimas colecciones</h1>
-      <p>Encuentra looks exclusivos, prendas versátiles y accesorios esenciales para cada estilo.</p>
+  <div class="top-bar">
+    <span>Edición Limitada — Colección Otoño / Invierno '26</span>
+    <a href="#lookbook">Descubrir Lookbook</a>
+  </div>
+
+  <header class="hero-shell">
+    <div class="hero-copy">
+      <span class="eyebrow">Campaña Principal '26</span>
+      <h1>
+        La Sutileza <br>
+        <em>del</em> Silencio
+      </h1>
+      <p>
+        Siluetas estructuradas elaboradas a mano con tejidos orgánicos italianos. Una visión contemporánea donde el lujo atemporal trasciende las tendencias efímeras.
+      </p>
+      <div class="cta-group">
+        <a href="#collection" class="primary-cta">Explorar Colección</a>
+        <a href="#lookbook" class="secondary-cta">Ver Lookbook</a>
+      </div>
     </div>
-    <div class="status-pill">{{ products.length }} productos disponibles</div>
+
+    <div class="editorial-collage" aria-label="Editorial de moda">
+      <div class="image-card large">
+        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=80" alt="Modelo con abrigo elegante" />
+        <span>Look 01 — Abrigo Cashmere</span>
+      </div>
+      <div class="image-stack">
+        <div class="image-card small">
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=80" alt="Detalle de texturas" />
+        </div>
+        <div class="detail-card">
+          <p class="mini-label">Confección Artesanal</p>
+          <p class="quote">"Cada pieza es cortada a mano en nuestro taller de Milán."</p>
+        </div>
+      </div>
+    </div>
   </header>
 
-  <section class="story-section">
-    <div class="story-card">
-      <span class="eyebrow">Nuestra historia</span>
-      <h2>{{ storyTitle }}</h2>
-      <p>{{ storyText }}</p>
-    </div>
-    <div class="reviews-card">
-      <span class="eyebrow">Reseñas</span>
-      <div class="review-list">
-        <article class="review-item" *ngFor="let review of reviews">
-          <p>“{{ review.quote }}”</p>
-          <strong>{{ review.author }}</strong>
-          <span>{{ review.role }}</span>
-        </article>
-      </div>
+  <section class="brand-values">
+    <div *ngFor="let item of brandValues" class="value-card">
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.text }}</p>
     </div>
   </section>
 
-  <div *ngIf="loading" class="loading">Cargando productos...</div>
+  <section id="collection" class="collection-shell">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow dark">Catálogo Exclusivo</span>
+        <h2>Selección de Temporada</h2>
+      </div>
 
-  <div class="catalog-grid" *ngIf="!loading">
-    <app-product-card *ngFor="let p of products" [product]="p"></app-product-card>
-  </div>
+      <div class="filters" aria-label="Filtros de catálogo">
+        <button
+          *ngFor="let filter of filters"
+          type="button"
+          [class.active]="activeFilter === filter"
+          (click)="applyFilter(filter)">
+          {{ filter }}
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="loading" class="loading">Cargando productos...</div>
+
+    <div class="catalog-grid" *ngIf="!loading">
+      <app-product-card *ngFor="let product of filteredProducts" [product]="product"></app-product-card>
+    </div>
+  </section>
+
+  <section class="feature-banner">
+    <div class="feature-copy">
+      <span class="eyebrow">Atelier Vérité</span>
+      <h3>Calidad hecha para perdurar.</h3>
+      <p>
+        Cada prenda se diseña para acompañar los gestos cotidianos con una estética precisa, íntima y de larga duración.
+      </p>
+      <a href="#about" class="feature-link">Nuestra filosofía</a>
+    </div>
+    <div class="feature-visual">
+      <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=80" alt="Atelier de moda" />
+    </div>
+  </section>
+
+  <section id="lookbook" class="lookbook-shell">
+    <div class="lookbook-header">
+      <span class="eyebrow dark">Inspiración Visual</span>
+      <h2>Lookbook O/I '26</h2>
+      <p>Una exploración estética de texturas orgánicas, tonos neutros y cortes arquitectónicos.</p>
+    </div>
+
+    <div class="lookbook-grid">
+      <article *ngFor="let look of featuredLooks" class="look-card">
+        <img [src]="look.image" [alt]="look.title" />
+        <div class="look-overlay">
+          <p>{{ look.tag }}</p>
+          <h3>{{ look.title }}</h3>
+          <span>Ver detalles</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="about" class="philosophy-shell">
+    <div class="philosophy-inner">
+      <span class="eyebrow dark">Nuestra Filosofía</span>
+      <h2>
+        "Creemos en el lujo de la permanencia. Diseñamos prendas que cuentan historias y perduran a través del tiempo."
+      </h2>
+      <div class="divider"></div>
+      <p>
+        Fundada en 2021, MAISON VÉRITÉ nació de la búsqueda del equilibrio perfecto entre el diseño escandinavo y la maestría artesanal italiana. Cada pieza es elaborada éticamente en pequeños talleres utilizando materiales 100% naturales.
+      </p>
+    </div>
+  </section>
+
+  <section class="newsletter-shell">
+    <div class="newsletter-inner">
+      <h3>Únase a la Lista Privada</h3>
+      <p>Acceso anticipado a nuevas colecciones e invitaciones a eventos privados.</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Su correo electrónico" aria-label="Correo electrónico" />
+        <button type="submit">Suscribir</button>
+      </form>
+    </div>
+  </section>
 </section>
